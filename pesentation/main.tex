@@ -1,0 +1,264 @@
+% Stress Detector — Beamer Presentation (LaTeX)
+% Professional academic slides for journal presentation
+% Replace placeholders (e.g., AUTHOR, AFFILIATION, DATASET_STATS, RESULTS) with actual values
+
+\documentclass[11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+% --- Title metadata (edit) ---
+\title[Stress Detection from Text]{Automatic Detection of Stress from Short Text using TF--IDF and Linear SVM}
+\author[Arun Sundar V]{Arun Sundar V\\SRMIST}
+\institute[SRMIST]{Department of Electronics and Communication Engineering\\SRM Institute of Science and Technology}
+\date{\today}
+
+% --- Document ---
+\begin{document}
+
+
+\AtBeginSection[]{
+  \begin{frame}[plain]
+    \sectionpage
+  \end{frame}
+}
+
+
+% Title slide
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Outline
+\begin{frame}{Outline}
+    \small
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% Introduction
+\section{Introduction}
+\begin{frame}{Motivation \& Contributions}
+  \begin{itemize}
+    \item Psychological stress is a major public-health concern; automatic detection from text facilitates large-scale monitoring.
+    \item Objective: develop a lightweight, interpretable classifier to identify stress indicators in short written text.
+    \item A reproducible pipeline: data cleaning → TF--IDF feature extraction → Linear SVM classification.
+    \item Emphasis on explainability and a minimal UI for real-time inference (Streamlit).
+    \item Publicly shareable artifacts: cleaned dataset, TF--IDF vectorizer, and trained model.
+  \end{itemize}
+\end{frame}
+
+\section{Literature Review}
+\begin{frame}{Literature Review}
+    \scriptsize
+    \begin{table}[htbp]
+    \centering
+    \tiny
+    \begin{tabular}{|p{0.03\linewidth}|p{0.12\linewidth}|p{0.2\linewidth}|p{0.2\linewidth}|p{0.05\linewidth}|p{0.2\linewidth}|}
+    \hline
+    \textbf{S. No.} & \textbf{Paper (Author, Year)} & \textbf{Title} & \textbf{Inference} & \textbf{Source Type} & \textbf{Limitation} \\ 
+    \hline
+    1 & Muni Zhuang, Dongsheng Cheng, Xin Lu, Xu Tan (2024) & \textit{Postgraduate Psychological Stress Detection from Social Media using BERT-Fused Model} & Used a BERT-LDA + BiLSTM-CRF model on social-media posts; achieved $\sim$92.18\% F1 for stress detection. & Journal & Dataset limited to postgraduate social media data; lacks multiclass classification and cross-domain validation. \\ 
+    \hline
+    2 & Syed Adnan \& Syed Rahman Hussain (2024) & \textit{Leveraging BERT for Stress Analysis in Social Media Texts: An In-Depth Study with Reddit} & Applied BERT to Reddit posts, classifying stress types (work/family/financial); emphasizes fine-grained stress categorization via transformer. & Journal & Focused only on Reddit posts; lacks dataset diversity and real-time application. \\ 
+    \hline
+    \end{tabular}
+    \caption{Summary of Related Works in Stress Detection from Social Media}
+    \end{table}
+\end{frame}
+
+
+\begin{frame}{Literature Review Contd.}
+    \scriptsize
+    \begin{table}[htbp]
+    \centering
+    \tiny
+    \begin{tabular}{|p{0.03\linewidth}|p{0.12\linewidth}|p{0.2\linewidth}|p{0.2\linewidth}|p{0.05\linewidth}|p{0.2\linewidth}|}
+    \hline
+    \textbf{S. No.} & \textbf{Paper (Author, Year)} & \textbf{Title} & \textbf{Inference} & \textbf{Source Type} & \textbf{Limitation} \\ 
+    \hline
+    3 & Kalyani Pendke et al. (2024) & \textit{On Text Datasets for Stress Detection: A Comprehensive Analysis and Future Ideas} & Reviewed ten text-datasets (Dreaddit, TensiStrength, etc.); discussed inter-rater agreement metrics and dataset selection issues. & Journal & Limited discussion on labeling methods and dataset challenges. \\ 
+    \hline
+    4 & Loukas Ilias, Dimitris Askounis (2023) & \textit{Calibration of Transformer-based Models for Identifying Stress and Depression in Social Media} & Introduced linguistic feature integration and calibration (label smoothing) with BERT/MentalBERT for stress/depression detection. & Conference & Lacks detailed calibration analysis and reliability testing for stress detection. \\ 
+    \hline
+    \end{tabular}
+    % \caption{Summary of Related Works in Stress Detection from Social Media}
+    \end{table}
+\end{frame}
+
+% Dataset
+\section{Dataset}
+\begin{frame}{Dataset Description}
+  \begin{itemize}
+    \item Source: \textit{stress.csv} (text samples with binary labels: stress / no-stress).
+    \item Preprocessing removed nulls and non-letter tokens; final cleaned file: \texttt{stress\_cleaned.csv}.
+    \item \textbf{Dataset statistics (replace placeholders):}
+      \begin{itemize}
+        \item Total samples: \texttt{2839}
+        \item Class distribution: Stress = \texttt{1488}, No-stress = \texttt{1351}
+        % \item Average tokens per sample: \texttt{AVG\_TOKENS}
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% Preprocessing
+\section{Preprocessing}
+\begin{frame}{Text Cleaning}
+  Key steps applied to each sample:
+  \begin{itemize}
+    \item Lowercasing and whitespace normalization.
+    \item Removal of URLs, mentions, punctuation, digits, and extraneous spaces.
+    \item Token-level effects: reduced vocabulary noise and improved feature stability.
+  \end{itemize}
+  Code artifact: \texttt{data\_refine.py} (deterministic, minimal transformations).
+\end{frame}
+
+
+\section{Architecture and Methodolgy}
+
+\begin{frame}{Modeling Pipeline}
+    \begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1.0\linewidth]{images/2025-11-10-11-23-27.png}
+	\caption{}
+	\label{fig:2025-11-10-11-23-27}
+\end{figure}
+\end{frame}
+
+
+
+\begin{frame}{Proposed System Pipeline}
+\textbf{Step-by-step Explanation:}
+        \begin{enumerate}
+            \item \textbf{Data Collection:} Sentences are gathered from social media posts and comments.
+            \item \textbf{Preprocessing:} Text is cleaned by removing links, special characters, emojis, and stopwords.
+            \item \textbf{Feature Extraction:} TF-IDF (Term Frequency–Inverse Document Frequency) transforms text into numerical vectors.
+            \item \textbf{Word Embedding:} Converts text into word-level representations for machine learning compatibility.
+            \item \textbf{Model Training:} A Support Vector Machine (SVM) with a linear kernel classifies data into two categories:
+            \begin{itemize}
+                \item \textbf{Class 0:} Stress
+                \item \textbf{Class 1:} No Stress
+            \end{itemize}
+        \end{enumerate}
+\end{frame}
+
+
+
+
+\begin{frame}{TF--IDF Representation}
+  \begin{itemize}
+    \item Vectorizer: \texttt{TfidfVectorizer(max\_features=5000, stop\_words='english', ngram\_range=(1,2))}.
+    \item Rationale: TF--IDF reduces the influence of common tokens while preserving discriminative terms; unigrams+bigrams capture local context.
+    \item Output: sparse matrix saved as \texttt{TF-IDF\_mat.npz} and vectorizer as \texttt{tfidf\_vectorizer.pkl}.
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Classifier: Linear SVM}
+  \begin{itemize}
+    \item Model: \texttt{LinearSVC()} from scikit-learn.
+    \item Training split: 80\% train / 20\% test (random\_state=42).
+    \item Justification: Linear SVMs provide strong performance on high-dimensional sparse text features and are computationally efficient.
+    \item Artifacts: trained model saved as \texttt{stress\_svm\_model\_Linear.pkl}.
+  \end{itemize}
+\end{frame}
+
+
+% Results
+\section{Results}
+\begin{frame}{Quantitative Results}
+%   /rs below with experimentally observed numbers from \texttt{model.py} output.
+  \begin{columns}
+        \column{0.55\textwidth}
+        \vspace{2mm}
+            \begin{table}[h]
+            \centering
+            \begin{tabular}{lc}
+            \toprule
+            Metric & Value \\
+            \midrule
+            Accuracy & \texttt{0.716} \\
+            Precision (no-stress) & \texttt{0.741} \\
+            Recall (no-stress) & \texttt{0.724} \\
+            F1 (no-stress) & \texttt{0.733} \\
+            Precision (stress) & \texttt{0.688} \\
+            Recall (stress) & \texttt{0.707} \\
+            F1 (stress) & \texttt{0.697} \\
+            \bottomrule
+            \end{tabular}
+            \caption*{Test-set evaluation.}
+        \end{table}
+
+
+  
+
+        \column{0.45\textwidth}
+
+        \begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{images/../images/2025-11-10-11-52-21.png}
+	\caption{}
+	\label{fig:2025-11-10-11-52-21}
+    \end{figure}
+        
+    \end{columns}
+
+
+\end{frame}
+
+\begin{frame}{Qualitative Observations}
+\centering
+  % Left image
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/2025-11-10-11-17-54.png}
+    \captionof{figure}{No-Stress Prediction Example}
+  \end{minipage}\hfill
+  % Right image
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/image.png}
+    \captionof{figure}{Stress Prediction Example}
+  \end{minipage}
+
+
+\end{frame}
+
+% Discussion
+\section{Discussion}
+\begin{frame}{Discussion and Limitations}
+  \begin{itemize}
+    \item Dataset size and label quality directly influence generalizability.
+    \item TF--IDF + linear SVM is effective for interpretable baselines but may lag behind contextual embeddings on nuanced texts.
+    \item Ethical considerations: privacy of user text and false-positive/false-negative impacts should be addressed for deployment.
+  \end{itemize}
+\end{frame}
+
+% Conclusion
+\section{Conclusion}
+\begin{frame}{Conclusion}
+  \begin{itemize}
+    \item Proposed a concise, reproducible pipeline for stress detection from short text using TF--IDF and Linear SVM.
+    \item The approach is lightweight, interpretable, and suitable for rapid prototyping and demonstration.
+    \item Future work: larger annotated corpora, stratified cross-validation, and comparison with transformer-based models.
+  \end{itemize}
+\end{frame}
+
+% References
+\begin{frame}{References}
+\small
+\begin{enumerate}
+    \item[[1]] M. Zhuang, D. Cheng, X. Lu, and X. Tan, “Postgraduate psychological stress detection from social media using BERT-fused model,” \textit{PLOS ONE}, vol. 19, no. 8, pp. 1–16, 2024. [Online].
+    \item[[2]] S. Adnan and S. R. Hussain, “Leveraging BERT for stress analysis in social media texts: An in-depth study with Reddit,” \textit{International Journal of Creative Research Thoughts (IJCRT)}, vol. 12, no. 5, pp. 232–239, 2024.
+    \item[[3]] K. Pendke, C. Goel, and M. Digalwar, “On text datasets for stress detection: A comprehensive analysis and future ideas,” \textit{Kayode University Engineering Journal (KUEY)}, vol. 30, no. 1, pp. 44–56, 2024.
+    \item[[4]] L. Ilias, S. Mouzakitis, and D. Askounis, “Calibration of transformer-based models for identifying stress and depression in social media,” \textit{arXiv preprint}, arXiv:2305.16797, 2023.
+\end{enumerate}
+\end{frame}
+
+\end{document}

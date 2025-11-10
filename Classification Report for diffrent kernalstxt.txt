@@ -1,0 +1,35 @@
+📊 Classification Report for kernal poly :
+               precision    recall  f1-score   support
+
+           0       0.68      0.70      0.69       263
+           1       0.74      0.72      0.73       305
+
+    accuracy                           0.71       568
+   macro avg       0.71      0.71      0.71       568
+weighted avg       0.71      0.71      0.71       568
+
+
+
+
+
+📊 Classification Report for kernal rbf :
+               precision    recall  f1-score   support
+
+           0       0.69      0.72      0.70       263
+           1       0.75      0.72      0.73       305
+
+    accuracy                           0.72       568
+   macro avg       0.72      0.72      0.72       568
+weighted avg       0.72      0.72      0.72       568
+
+
+
+📊 Classification Report for kernal Linear :
+               precision    recall  f1-score   support
+
+           0       0.69      0.71      0.70       263
+           1       0.74      0.72      0.73       305
+
+    accuracy                           0.72       568
+   macro avg       0.72      0.72      0.72       568
+weighted avg       0.72      0.72      0.72       568
